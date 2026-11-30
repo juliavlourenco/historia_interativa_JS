@@ -4,7 +4,6 @@ const caixaAlternativas = document.querySelector(".caixa-alternativas");
 const caixaResultado = document.querySelector(".caixa-resultado");
 const textoResultado = document.querySelector(".texto-resultado");
 
-
 let atual = 0;
 let perguntaAtual;
 let historiaFinal = "";
@@ -39,12 +38,13 @@ function mostraResultado(){
   caixaPerguntas.textContent = "Em 2030 ...";
   textoResultado.textContent = historiaFinal;
   caixaAlternativas.textContent = "";
+  botaoJogarNovamente.addEventListener("click", jogaNovamente);
 }
 
-
-function aleatorio(lista){
-  const posicao = Math.floor(Math.random()* lista.length);
-  return lista [posicao];
+function jogaNovamente(){
+  atual = 0;
+  historiaFinal = "";
+  mostraPergunta();
 }
 
 mostraPergunta();
